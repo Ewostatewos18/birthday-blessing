@@ -359,6 +359,42 @@ a {
 
 /* ---------- Person section ---------- */
 
+.person__photo-carousel {
+  position: relative;
+  width: min(100%, 420px);
+  height: 520px;
+  margin: 0 auto 2.2rem;
+  padding: 0.9rem;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(228, 196, 137, 0.10), rgba(228, 196, 137, 0.02));
+  border: 1px solid rgba(228, 196, 137, 0.28);
+  box-shadow:
+    0 20px 55px -28px rgba(201, 161, 92, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+
+.person__photo {
+  position: absolute;
+  inset: 0.9rem;
+  display: block;
+  width: calc(100% - 1.8rem);
+  height: calc(100% - 1.8rem);
+  object-fit: cover;
+  object-position: center;
+  border-radius: 22px;
+  border: 1px solid rgba(251, 248, 241, 0.20);
+  opacity: 0;
+  transform: scale(1.08) translateY(8px);
+  transition: opacity 1s ease, transform 1.2s ease;
+  box-shadow: 0 18px 35px -20px rgba(0, 0, 0, 0.8);
+}
+
+.person__photo.is-active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
 .person__lines p {
   font-family: var(--font-display);
   font-size: clamp(1.15rem, 2.6vw, 1.55rem);
